@@ -14,6 +14,19 @@ require 'faker'
   )
 end
 
+10.times do
+  brand = Faker::Company.name
+  model = Faker::Appliance.brand
+
+  Camera.create(
+    brand: brand,
+    model: model
+  )
+end
+
+
+
+
 
 
 # This file should contain all the record creation needed to seed the database with its default values.

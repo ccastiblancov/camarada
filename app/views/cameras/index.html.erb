@@ -1,0 +1,6 @@
+  <h1>All Cameras</h1>
+  <ol>
+    <% @cameras.each do |c| %>
+      <li><%= c.brand.capitalize%></li>
+    <% end %>
+  </ol>
