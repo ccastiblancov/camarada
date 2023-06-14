@@ -1,0 +1,9 @@
+
+<div class="container">
+  <div class="d-flex flex-column justify-content-center align-items-center vh-500">
+    <div>
+    <h1><%= cl_image_tag @user.photo.key,  :gravity=>"face", :width=>180, :height=>180, :radius=>"max", :crop=>"fill" %> </h1>
+    <h1>Welcome Again</h1>
+    <h2><%= @user.email %></h2>
+  </div>
+</div>
