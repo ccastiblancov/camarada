@@ -8,12 +8,8 @@ Rails.application.routes.draw do
   # www.potato.com/profile
 
   get '/profile', to: 'pages#profile', as: :profile
+  get '/profile/:id/edit', to: 'pages#edit'
+  end
 
-
-  # get "contact",         to: "pages#contact",    as: :contact
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Defines the root path route ("/")
-  # root "articles#index"
-end

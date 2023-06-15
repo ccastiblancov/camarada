@@ -5,11 +5,19 @@ $spacer: 8px;
 h1 {
   font-family: Helvetica;
   padding: $spacer ($spacer * 3);
+  color: $pink;
 }
+
+
 
 p {
   padding: $spacer ($spacer * 3);
+  align-items: center;
 }
+
+
+
+
 
 
 
