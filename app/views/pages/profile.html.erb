@@ -2,10 +2,13 @@
   <div id="user">
     <%= cl_image_tag @user.photo.key, :gravity=>"face", :width=>180, :height=>180, :radius=>"max", :crop=>"fill" %>
 
-<i class="fa fa-gear"></i>
+
+    <%= link_to edit_user_registration_path do %>
+    <i class="fa fa-gear"></i>
+    <% end %>
 
   <div id="main">
-      <h3>Username</h3>
+      <h3><%= @user.name %></h3>
       <p>World builder</p>
   </div>
 

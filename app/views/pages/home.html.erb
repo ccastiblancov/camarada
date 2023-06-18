@@ -1,19 +1,17 @@
 <div class="cards">
-  <div class="welcome">
-  <h1 class="greeting">Select a camera, rent it and shoot!</h1>
-  </div>
+  <% @cameras.each do |camera| %>
   <div class="card">
     <div class="card__image-holder">
-      <img class="card__image" src="https://source.unsplash.com/300x225/?wave" alt="wave" />
+      <img class="card__image" src="https://res.cloudinary.com/dfpazs8sz/image/upload/v1686694821/k6v72y8oumjlovaunov8.png" alt="wave" />
     </div>
-    <div class="card-title">
+  <div class="card-title">
       <a href="#" class="toggle-info btn">
         <span class="left"></span>
         <span class="right"></span>
       </a>
       <h2>
-          Card title
-          <small>Image from unsplash.com</small>
+          <%= camera.brand %>
+          <small><%= camera.model %></small>
       </h2>
     </div>
     <div class="card-flap flap1">
@@ -235,5 +233,5 @@
       </div>
     </div>
   </div>
-
+ <% end %>
 </div>
