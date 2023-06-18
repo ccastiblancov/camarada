@@ -2,8 +2,7 @@
 <html>
   <head>
     <title>Camarada</title>
-    <%# <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> %>
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -12,13 +11,15 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
   </head>
 
-    <body><%= render "shared/navbar" %>
+    <body>
     <%= render "shared/flashes" %>
+     <%= render "shared/navbar" %>
 
     <p class="notice"><%= notice %></p>
     <p class="alert"><%= alert %></p>
 
     <%= yield %>
+
 
 
 

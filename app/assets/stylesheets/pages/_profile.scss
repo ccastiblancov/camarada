@@ -35,6 +35,18 @@ $lightGrey: #788192;
 
 // ――― USER-PROFILE ―――――――――――――――
 
+.welcome {
+margin: 50px auto 10px;
+	background: $pink3;
+	box-shadow: -1px 1px 3px 0px rgba(0,0,0,0.20);
+	border-radius: $defaultBorderRadius;
+	width: 320px;
+	text-align: center;
+	position: relative;
+}
+
+
+
 #user {
 	margin: 50px auto 10px;
 	background: $pink3;
