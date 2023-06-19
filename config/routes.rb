@@ -6,10 +6,11 @@ Rails.application.routes.draw do
   resources :cameras
   resources :bookings
 
-  # www.potato.com/profile
 
   get '/profile', to: 'pages#profile', as: :profile
-  # get '/profile/edit', to: 'users#edit', as: :edit_user_profile
+
+
+  # get '/camera', to: 'cameras#show', as: :camera
 
 
   end

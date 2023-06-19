@@ -13,6 +13,7 @@ class PagesController < ApplicationController
     if user_signed_in?
       @user = current_user
     end
+  end
 
   def edit
     @user = current_user
@@ -27,18 +28,10 @@ class PagesController < ApplicationController
     end
   end
 
-
-
-  end
-
-
-
   private
 
   def user_params
     params.require(:user).permit(:name, :last_name, :photo)
   end
-
-
 
 end

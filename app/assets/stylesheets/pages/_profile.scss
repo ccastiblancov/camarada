@@ -177,6 +177,7 @@ i.fa-envelope{
 		&:last-child {
 			margin-left: 7px;
 			border: 0.1em solid $pink3;
+      color: $white;
 
 			&:hover, &:focus { border-color: $pink3; }
 		}
