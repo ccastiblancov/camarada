@@ -14,14 +14,11 @@
           <small><%= @camera.model %></small>
       </h2>
     </div>
-    <div class="card-flap flap1">
-      <div class="card-description">
-        This grid is an attempt to make something nice that works on touch devices. Ignoring hover states when they're not available etc.
-      </div>
-      <div class="card-flap flap2">
-        <div class="card-actions">
-          <a href="#" class="btn">Read more</a>
-        </div>
-      </div>
-    </div>
+    <div>
+  <%= link_to "Edit this camera", edit_camera_path(@camera) %> |
+  <%= link_to "Back to cameras", cameras_path %>
+
+  <%= button_to "Destroy this camera", @camera, method: :delete %>
+</div>
+
   </div>

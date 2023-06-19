@@ -1,0 +1,14 @@
+<h1>Editing camera</h1>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+    <h2>Edit your camer here</h2>
+     <%= simple_form_for @camera do |f| %>
+      <%= f.input :brand %>
+      <%= f.input :model %>
+      <%= f.input :photo, as: :file %>
+      <%= f.submit %>
+    </div>
+  </div>
+</div>
+<% end %>
