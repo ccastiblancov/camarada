@@ -1,6 +1,5 @@
 class Camera < ApplicationRecord
   has_many :bookings
-  has_many :photos
 
   def index
     @cameras = Camera.all
@@ -11,8 +10,12 @@ class Camera < ApplicationRecord
      @camera = Camera.find(params[:id])
   end
 
+
+
+  private
+
   def camara_params
-    params.require(:camara).permit(:brand, :model, photos: [])
+    params.require(:camara).permit(:brand, :model, :photo)
   end
 
 

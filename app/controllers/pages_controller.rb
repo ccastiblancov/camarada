@@ -5,26 +5,31 @@ class PagesController < ApplicationController
     @cameras = Camera.all
   end
 
+  def show
+    @camera = Camera.find(params[:id])
+  end
+
   def profile
     if user_signed_in?
       @user = current_user
     end
-  end
 
   def edit
     @user = current_user
   end
 
   def update
-    @user.save
+    @user = current_user
+    if @user.update(user_params)
+      redirect_to current_user_path
+    else
+      render :edit
+    end
   end
 
 
 
-  def show
-
   end
-
 
 
 
