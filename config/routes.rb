@@ -1,15 +1,16 @@
 Rails.application.routes.draw do
   root to: "pages#home"
-  devise_for :users, controllers: { registrations: 'users/registrations' }
+  devise_for :users
 
   resources :users
   resources :cameras
   resources :bookings
 
-  # www.potato.com/profile
 
   get '/profile', to: 'pages#profile', as: :profile
-  get '/profile/edit', to: 'users#edit', as: :edit_user_profile
+
+
+  # get '/camera', to: 'cameras#show', as: :camera
 
 
   end

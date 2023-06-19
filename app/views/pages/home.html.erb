@@ -2,7 +2,9 @@
   <% @cameras.each do |camera| %>
   <div class="card">
     <div class="card__image-holder">
-      <img class="card__image" src="https://res.cloudinary.com/dfpazs8sz/image/upload/v1686694821/k6v72y8oumjlovaunov8.png" alt="wave" />
+      <div class="card__image" >
+      <%= cl_image_tag camera.photo.key, height: 200, width: 290, crop: :fill %>
+      </div>
     </div>
   <div class="card-title">
       <a href="#" class="toggle-info btn">

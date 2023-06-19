@@ -1,0 +1,13 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+    <h2>Rent your camera and be part of the comunity</h2>
+     <%= simple_form_for @camera do |f| %>
+      <%= f.input :brand %>
+      <%= f.input :model %>
+      <%= f.input :photo, as: :file %>
+      <%= f.submit %>
+    </div>
+  </div>
+</div>
+<% end %>

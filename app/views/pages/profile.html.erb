@@ -1,46 +1,40 @@
 <div class="container">
   <div id="user">
     <%= cl_image_tag @user.photo.key, :gravity=>"face", :width=>180, :height=>180, :radius=>"max", :crop=>"fill" %>
-
-
     <%= link_to edit_user_registration_path do %>
     <i class="fa fa-gear"></i>
     <% end %>
-
   <div id="main">
       <h3><%= @user.name %></h3>
       <p>World builder</p>
   </div>
-
   <div id="level">
     <p>Lvl. 42</p>
   </div>
-
   <div id="information">
     <div id="stats">
       <div>
         <h4>3</h4>
-        <p>Worlds</p>
+        <p>Cameras</p>
       </div>
 
       <div>
         <h4>56</h4>
-        <p>Categories</p>
+        <p>Points</p>
       </div>
-
       <div>
         <h4>514</h4>
-        <p>Entities</p>
+        <p>Bookings</p>
       </div>
     </div>
-
     <p id="description">
       Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
     </p>
-
     <div id="actions">
       <button><i class="fa fa-heart-o"></i> Follow</button>
-      <button><i class="fa fa-envelope"></i> Contact</button>
+      <%= link_to new_camera_path do %>
+      <button> Add your camera </button>
+      <% end %>
     </div>
   </div>
   </div>

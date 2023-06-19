@@ -1,2 +1,27 @@
-<h2>Camera <%= @camera.brand %> </h2>
-<h3><%= @camera.model %></h3>
+<div class="card">
+    <div class="card__image-holder">
+      <div class="card__image" >
+      <%= cl_image_tag @camera.photo.key, height: 200, width: 290, crop: :fill %>
+      </div>
+    </div>
+  <div class="card-title">
+      <a href="#" class="toggle-info btn">
+        <span class="left"></span>
+        <span class="right"></span>
+      </a>
+      <h2>
+          <%= @camera.brand %>
+          <small><%= @camera.model %></small>
+      </h2>
+    </div>
+    <div class="card-flap flap1">
+      <div class="card-description">
+        This grid is an attempt to make something nice that works on touch devices. Ignoring hover states when they're not available etc.
+      </div>
+      <div class="card-flap flap2">
+        <div class="card-actions">
+          <a href="#" class="btn">Read more</a>
+        </div>
+      </div>
+    </div>
+  </div>
