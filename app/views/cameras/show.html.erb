@@ -33,7 +33,10 @@
       <% end %>
     </div>
 
-    <% elsif policy(@camera).destroy? %>
+
+    <% end %>
+
+    <% if policy(@camera).destroy? %>
 
     <div class="btn btn-secondary" >
       <%= button_to camera_path(@camera), method: :delete, data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?", method: :delete } do %>
@@ -41,7 +44,8 @@
       <% end %>
     </div>
 
-    <% else %>
+    <% end %>
+
 
         <div class="btn btn-secondary" >
         <%= link_to cameras_path do %>
@@ -49,8 +53,6 @@
         <% end %>
       </div>
 
-
-    <% end %>
 
   </div>
 </div>
