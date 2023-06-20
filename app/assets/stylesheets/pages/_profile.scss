@@ -11,7 +11,7 @@ html {
   width: 375px;
 }
 
-.containe{
+.container{
   margin: 0;
 }
 
@@ -35,20 +35,9 @@ $lightGrey: #788192;
 
 // ――― USER-PROFILE ―――――――――――――――
 
-.welcome {
-margin: 50px auto 10px;
-	background: $pink3;
-	box-shadow: -1px 1px 3px 0px rgba(0,0,0,0.20);
-	border-radius: $defaultBorderRadius;
-	width: 320px;
-	text-align: center;
-	position: relative;
-}
-
-
 
 #user {
-	margin: 50px auto 10px;
+	margin: 10px auto 10px;
 	background: $pink3;
 	box-shadow: -1px 1px 3px 0px rgba(0,0,0,0.20);
 	border-radius: $defaultBorderRadius;
@@ -72,18 +61,15 @@ margin: 50px auto 10px;
 	}
 }
 
-i.fa-envelope{
-  color: $white;
-}
 
-#avatar {
-	border-radius: 50%;
-	max-width: 120px;
-	border-radius: 50%;
-	background: $pinkGradient;
-	padding: 0.16em;
-	margin-top: -50px;
-}
+// #avatar {
+// 	border-radius: 50%;
+// 	max-width: 120px;
+// 	border-radius: 50%;
+// 	background: $pinkGradient;
+// 	padding: 0.16em;
+// 	margin-top: -50px;
+// }
 
 #main {
 	padding: 5px $defaultPadding $defaultPadding;
@@ -92,11 +78,11 @@ i.fa-envelope{
 		font-weight: normal;
 		font-size: 2.3em;
 		margin-bottom: 1px;
-    color: white;
+    color: $white;
 	}
 
 	p {
-		color: $lightGrey;
+		color: $white;
 		font-size: 1.1em;
 	}
 }
@@ -104,8 +90,10 @@ i.fa-envelope{
 #level {
 	margin-bottom: -10px;
 
+
 	p {
 		background: $green;
+    color: $white;
 		padding: 5px 10px;
 		border-radius: $defaultBorderRadius;
 		font-size: 0.85em;

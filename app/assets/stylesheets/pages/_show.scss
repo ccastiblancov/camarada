@@ -1,5 +1,36 @@
-.full-width {
+
+
+.image-fill {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.actions {
+  align-items: center;
+  display: flexbox;
+  text-align: center;
+
+}
+
+.btn{
+  background-color: $pink;
+
+
+  &.btn-secondary {
+    background-color: $pink;
+  }
+
+  a {
+    text-decoration: none;
+    color: $white;
+    background-color: $pink;
+    margin-bottom: 5px;
+    margin-top: 5px;
+
+    &:hover {
+      background-color: $green;
+    }
+
+  }
 }

@@ -1,24 +1,35 @@
 <div class="card">
     <div class="card__image-holder">
       <div class="card__image" >
-      <%= cl_image_tag @camera.photo.key, height: 200, width: 290, crop: :fill %>
+      <%= cl_image_tag @camera.photo.key, class: "image-fill"  %>
       </div>
     </div>
-  <div class="card-title">
-      <a href="#" class="toggle-info btn">
-        <span class="left"></span>
-        <span class="right"></span>
-      </a>
-      <h2>
+    <div class="card-title">
+        <a href="#" class="toggle-info btn">
+          <span class="left"></span>
+          <span class="right"></span>
+        </a>
+        <h2>
           <%= @camera.brand %>
           <small><%= @camera.model %></small>
-      </h2>
+        </h2>
     </div>
-    <div>
-  <%= link_to "Edit this camera", edit_camera_path(@camera) %> |
-  <%= link_to "Back to cameras", cameras_path %>
-
-  <%= button_to "Destroy this camera", @camera, method: :delete %>
+    <div class="actions">
+     <div class="btn btn-secondary" >
+      <%= link_to  edit_camera_path(@camera) do%>
+      <i class="fa-solid fa-pen-to-square"></i>
+       <% end %>
+      </div>
+      <div class="btn btn-secondary" >
+        <%= link_to cameras_path do %>
+        <i class="fa-solid fa-backward"></i>
+        <% end %>
+      </div>
+      <div class="btn btn-secondary" >
+        <%= button_to camera_path(@camera), method: :delete, data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?", method: :delete } do %>
+        <i class="fa-solid fa-trash"></i>
+        <% end %>
+      </div>
+      </div>
+    </div>
 </div>
-
-  </div>
