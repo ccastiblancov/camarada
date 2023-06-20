@@ -50,6 +50,7 @@ gem "sassc-rails"
 
 
 #GEMS I INSTALLED
+gem 'pundit', '~> 2.3'
 gem 'devise', '~> 4.9', '>= 4.9.2'
 gem 'faker', '~> 3.2'
 gem 'cloudinary', '~> 1.26'
@@ -83,5 +84,3 @@ group :test do
   gem "selenium-webdriver"
   gem "webdrivers"
 end
-
-
