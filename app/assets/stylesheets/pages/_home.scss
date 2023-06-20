@@ -2,40 +2,21 @@
 $defaultBorderRadius: 5px;
 $defaultPadding: 25px;
 
-h1 {
-  background-color: $white;
-}
 
 
 
-div.welcome{
-  margin: 50px auto 10px;
-	background: $pink3;
-	box-shadow: -1px 1px 3px 0px rgba(0,0,0,0.20);
-	border-radius: $defaultBorderRadius;
-	width: 320px;
-	text-align: center;
-	position: relative;
 
-  .greeting {
-    font-size: large;
-    color: $white;
-
-  }
-
-}
 
 div.cards {
   margin: 15px auto;
-  max-width: 200px;
-  text-align: center;
+  display: flex;
+
+
 }
 
 body {
-  background: $pink;
   color: $gray;
   font-family: 'Source Sans Pro', sans-serif;
-  text-rendering: optimizeLegibility;
 }
 
 a.btn {
@@ -57,17 +38,11 @@ a.btn {
   transition: all 0.25s 0s ease-out;
 }
 
-.no-touch a.btn:active,
-a.btn:active {
-  background: darken($pink2,2.5);
-  box-shadow: 0 1px 0px 0 rgba(255,255,255,0.25);
-  transform: translate3d(0,1px,0);
-  transition: all 0.025s 0s ease-out;
-}
+
 
 div.card {
   background: $white;
-  display: inline-block;
+  display: flexbox;
   margin: 8px;
   max-width: 300px;
   perspective: 1000;
@@ -77,12 +52,8 @@ div.card {
   width: 300px;
   z-index: 1;
 
-  img {
-    max-width: 300px;
-  }
 
   .card__image-holder {
-    background: rgba(0,0,0,0.1);
     height: 0;
     padding-bottom: 75%;
   }
@@ -176,12 +147,7 @@ div.cards.showing {
   }
 }
 
-.no-touch  div.cards.showing {
-  div.card:hover {
-    opacity: 0.94;
-    transform: scale(0.92);
-  }
-}
+
 
 div.card.show {
   opacity: 1 !important;
