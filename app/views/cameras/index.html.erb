@@ -1,42 +1,36 @@
-<div class="container">
+<div class="container-cam">
   <% @cameras.each do |camera| %>
     <div class="card-product mb-3 mt-3">
       <%= cl_image_tag camera.photo.key, class: "image-fill" %>
       <div class="card-product-infos">
         <h2><%= camera.brand %></h2>
-        <p>My model is <strong><%= camera.model %></strong> only.</p>
+        <p>My model is <strong><%= camera.model %></strong></p>
       </div>
 
       <div class="actions">
-        <ul class="list-unstyled d-flex justify-content-end">
-          <li>
+        <% if policy(camera).edit? %>
+          <div>
             <%= link_to edit_camera_path(camera), class: "btn btn-ghost" do %>
               <i class="fa-solid fa-pen-to-square"></i>
             <% end %>
-          </li>
-          <li>
-            <%= link_to cameras_path, class: "btn btn-ghost" do %>
-              <i class="fa-solid fa-backward"></i>
-            <% end %>
-          </li>
-          <li>
+          </div>
+        <% end %>
+
+        <% if policy(camera).destroy? %>
+          <div>
             <%= button_to camera_path(camera), method: :delete, data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, class: "btn btn-ghost" do %>
               <i class="fa-solid fa-trash"></i>
             <% end %>
-          </li>
-          <li>
+          </div>
+        <% end %>
 
+        <div>
+          <% if camera.user_id != current_user.id %>
             <%= link_to new_booking_path, class: "btn btn-ghost" do %>
-                Book me!
+              Book me!
             <% end %>
-
-
-          </li>
-
-
-
-
-        </ul>
+          <% end %>
+        </div>
       </div>
     </div>
   <% end %>

@@ -4,22 +4,25 @@ $defaultPadding: 25px;
 $pinkGradient: linear-gradient(to right, $pink, $green);
 
 
-.container {
-  justify-content: center;
-  align-items: center;
+.container-cam {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: 16+4px;
 }
-
 
 
 
 .card-product {
   overflow: hidden;
-  height: 120px;
   background: white;
   box-shadow: 0 0 15px rgba(0,0,0,0.2);
   display: flex;
+  flex-direction: column;
   align-items: center;
+  padding: 20px;
 }
+
+
 
 .card-product img {
   height: 100%;
@@ -42,7 +45,7 @@ $pinkGradient: linear-gradient(to right, $pink, $green);
 }
 
 .card-product .card-product-infos {
-  padding: 16px;
+  padding: 2px;
 }
 
 .btn-ghost {

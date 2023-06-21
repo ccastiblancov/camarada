@@ -1,5 +1,11 @@
 class BookingsController < ApplicationController
-  before_action :set_camera, only: %i[show edit update destroy]
+  before_action :set_booking, only: %i[show edit update destroy]
+
+
+  def index
+    @user_bookings = policy_scope(Camera)
+
+  end
 
   def new
     @booking = Booking.new
@@ -12,10 +18,9 @@ class BookingsController < ApplicationController
   end
 
   def create
-    user.present?
+    # @user = current_user
     @booking = current_user.bookings.create(booking_params)
     authorize @booking
-
     if @booking.save
       redirect_to @booking
     else
@@ -31,6 +36,7 @@ class BookingsController < ApplicationController
     else
       render 'edit'
     end
+  end
 
     def destroy
       @booking = Booking.find(params[:id])
@@ -46,7 +52,7 @@ class BookingsController < ApplicationController
     private
 
     def booking_params
-      params.require(:booking).permit(:date, :ending_date)
+      params.require(:booking).permit(:date, :ending_date, :user_id, :camera_id)
     end
 
 
@@ -56,11 +62,3 @@ class BookingsController < ApplicationController
 
 
   end
-
-
-
-
-
-
-
-end

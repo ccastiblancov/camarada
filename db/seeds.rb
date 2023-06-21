@@ -1,38 +1,27 @@
 require 'faker'
+require 'open-uri'
 
-10.times do
-  name = Faker::Name.first_name
-  last_name = Faker::Name.last_name
-  email = Faker::Internet.email
-  password = Faker::Internet.password
-  User.create(
-    name: name,
-    last_name: last_name,
-    email: email,
-    password: password,
-    password_confirmation: password
-  )
-end
-
-10.times do
+# Create 100 camera seeds
+100.times do
   brand = Faker::Company.name
-  model = Faker::Appliance.brand
+  model = Faker::Device.model_name
+  user = User.order(Arel.sql('RANDOM()')).first
 
-  Camera.create(
+  camera = Camera.new(
     brand: brand,
-    model: model
+    model: model,
+    user: user
   )
+
+  photo_url = Faker::LoremFlickr.image(size: "300x300", search_terms: ['technics'])
+  photo_io = URI.open(photo_url)
+
+  camera.photo.attach(io: photo_io, filename: "#{brand}_#{model}.jpg") if photo_io.present?
+
+  if camera.save
+    puts "Camera created: #{brand} #{model}"
+  else
+    puts "Failed to create camera: #{brand} #{model}"
+    puts "Errors: #{camera.errors.full_messages}"
+  end
 end
-
-
-
-
-
-
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Examples:
-#
-#   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
-#   Character.create(name: "Luke", movie: movies.first)

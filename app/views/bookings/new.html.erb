@@ -4,7 +4,7 @@
       <%= simple_form_for @booking do |form| %>
         <%= form.input :date, as: :date, label: "Booking Date" %>
         <%= form.input :ending_date, as: :date, label: "Ending Date" %>
-        <%= form.input :camera_id, collection: Camera.pluck(:brand), label: "Camera", prompt: "Select a camera" %>
+        <%= form.input :camera_id, collection: Camera.pluck(:id), label: "Camera", prompt: "Select a camera" %>
 
         <%= form.button :submit, "Book Camera", class: "btn btn-primary" %>
       <% end %>

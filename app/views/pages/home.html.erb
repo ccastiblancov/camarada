@@ -1,12 +1,50 @@
 <div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(https://res.cloudinary.com/dfpazs8sz/image/upload/v1687351484/wtws9yi5kn4zj6fbvduz.jpg);">
   <div class="container">
     <h1>Camarada <strong>is willing to</strong> connect you <strong> with photographers as you!</strong>!</h1>
-    <p>Meet friends with your same interestes learn from then and teach them and be our Camarada</p>
+    <p>Meet friends with your same interestes learn, teach them and be our Camarada</p>
       <%= link_to cameras_path, class: "btn btn-flat" do %>
-      Book a camera
+      Rent my camera
      <% end %>
   </div>
 </div>
+<div class="container-cam">
+  <% @cameras.each do |camera| %>
+    <div class="card-product mb-3 mt-3">
+      <%= cl_image_tag camera.photo.key, class: "image-fill" %>
+      <div class="card-product-infos">
+        <h2><%= camera.brand %></h2>
+        <p>My model is <strong><%= camera.model %></strong></p>
+      </div>
+
+      <div class="actions">
+        <% if policy(camera).edit? %>
+          <div>
+            <%= link_to edit_camera_path(camera), class: "btn btn-ghost" do %>
+              <i class="fa-solid fa-pen-to-square"></i>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if policy(camera).destroy? %>
+          <div>
+            <%= button_to camera_path(camera), method: :delete, data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, class: "btn btn-ghost" do %>
+              <i class="fa-solid fa-trash"></i>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div>
+
+            <%= link_to new_booking_path, class: "btn btn-ghost" do %>
+              Book me!
+            <% end %>
+
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
 
 
 
