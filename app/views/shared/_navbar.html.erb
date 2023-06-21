@@ -17,9 +17,14 @@
           <li class="nav-item">
             <%= link_to "Messages", "#", class: "nav-link" %>
           </li>
-          <li class="nav-item dropdown dropdown"> <!-- Changed from dropdown to dropup -->
+          <li class="nav-item dropdown dropdown">
             <a href="#" class="avatar" id="navbarDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <% if current_user.photo.attached?  %>
               <%= cl_image_tag current_user.photo.key, :gravity=>"face", :width=>50, :height=>50, :radius=>"max", :crop=>"fill" %>
+              <% else %>
+              <img src="https://res.cloudinary.com/dfpazs8sz/image/upload/v1687334899/default-avatar_fmzmga.png" width="50" height="50" >
+
+              <% end %>
             </a>
             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
               <%= link_to "Profile", profile_path, class: "dropdown-item" %>

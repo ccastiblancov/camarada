@@ -4,9 +4,7 @@
 // ――― VARIABLES ―――――――――――――――
 
 $defaultBorderRadius: 5px;
-
-
-$pinkGradient: linear-gradient(to right, $pink, $pink2);
+$pinkGradient: linear-gradient(to right, $pink, $green);
 
 
 
@@ -14,7 +12,7 @@ $pinkGradient: linear-gradient(to right, $pink, $pink2);
 
 
 #user {
-  background: $pink3;
+  background: $pinkGradient;
   border-radius: $defaultBorderRadius;
   text-align: center;
   position: relative;

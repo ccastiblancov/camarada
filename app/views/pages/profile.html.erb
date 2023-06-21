@@ -1,6 +1,12 @@
 <div class="container">
   <div id="user">
+
+  <% if @user.photo.attached? %>
     <%= cl_image_tag @user.photo.key, :gravity=>"face", :width=>180, :height=>180, :radius=>"max", :crop=>"fill" %>
+    <% else %>
+    <img src="https://res.cloudinary.com/dfpazs8sz/image/upload/v1687334899/default-avatar_fmzmga.png" width="180", height="180">
+    <% end %>
+
     <%= link_to edit_user_registration_path do %>
     <i class="fa fa-gear"></i>
     <% end %>

@@ -1,0 +1,38 @@
+<div class="card-trip">
+
+  <% @cameras.each do |camera| %>
+
+  <%= cl_image_tag camera.photo.key, class: "image-fill"  %>
+  <div class="card-trip-infos">
+    <div>
+      <h2></h2>
+      <p><%= camera.model %></p>
+    </div>
+    <h2 class="card-trip-pricing">£99.99</h2>
+    <img src="https://kitt.lewagon.com/placeholder/users/krokrob" class="card-trip-user avatar-bordered" />
+  </div>
+
+   <div class="actions">
+
+        <span class="left btn btn-secondary" >
+        <%= link_to  edit_camera_path(camera) do%>
+        <i class="fa-solid fa-pen-to-square"></i>
+        <% end %>
+        </span>
+
+        <span class="center btn btn-secondary">
+          <%= link_to cameras_path do %>
+          <i class="fa-solid fa-backward"></i>
+          <% end %>
+
+        </span>
+        <span class="rightbtn btn-secondary" >
+          <%= button_to camera_path(camera), method: :delete, data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?", method: :delete } do %>
+          <i class="fa-solid fa-trash"></i>
+          <% end %> </span>
+
+
+        </div>
+
+  <% end %>
+</div>

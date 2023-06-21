@@ -5,9 +5,24 @@
      <%= simple_form_for @camera do |f| %>
       <%= f.input :brand %>
       <%= f.input :model %>
-      <%= f.input :photo, as: :file %>
+      <%= f.input :photo, as: :file, required: true, autofocus: true,
+      hint: "necessary"%>
       <%= f.submit "Create"%>
     </div>
   </div>
 </div>
 <% end %>
+
+
+
+<%# <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById('submit-btn').addEventListener('click', function(event) {
+      var photoInput = document.querySelector('.photo-input');
+      if (photoInput.files.length === 0) {
+        event.preventDefault();
+        alert('Please select a photo.');
+      }
+    });
+  });
+</script> %>

@@ -1,33 +1,13 @@
-<div class="container">
-  <div class="cards">
-    <% @cameras.each do |camera| %>
-    <div class="card">
-      <div class="card__image-holder">
-        <div class="card__image" >
-        <%= cl_image_tag camera.photo.key, height: 200, width: 290, crop: :fill %>
-        </div>
-      </div>
-    <div class="card-title">
-        <a href="#" class="toggle-info btn">
-          <span class="left"></span>
-          <span class="right"></span>
-        </a>
-        <h2>
-            <%= camera.brand %>
-            <small><%= camera.model %></small>
-        </h2>
-      </div>
-      <div class="card-flap flap1">
-        <div class="card-description">
-          This grid is an attempt to make something nice that works on touch devices. Ignoring hover states when they're not available etc.
-        </div>
-        <div class="card-flap flap2">
-          <div class="card-actions">
-            <a href="#" class="btn">Read more</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  <% end %>
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(https://res.cloudinary.com/dfpazs8sz/image/upload/v1687351484/wtws9yi5kn4zj6fbvduz.jpg);">
+  <div class="container">
+    <h1>Camarada <strong>is willing to</strong> connect you <strong> with photographers as you!</strong>!</h1>
+    <p>Meet friends with your same interestes learn from then and teach them and be our Camarada</p>
+      <%= link_to cameras_path, class: "btn btn-flat" do %>
+      Book a camera
+     <% end %>
   </div>
 </div>
+
+
+
+"
