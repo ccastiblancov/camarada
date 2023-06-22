@@ -3,17 +3,15 @@ Rails.application.routes.draw do
   devise_for :users
 
   resources :users
-  resources :cameras
   resources :bookings
-
+  resources :cameras do
+    collection do
+      get :my_cameras
+    end
+  end
 
   get '/profile', to: 'pages#profile', as: :profile
-
-
-  # get '/camera', to: 'cameras#show', as: :camera
-
-
-  end
+end
 
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

@@ -5,6 +5,8 @@ class BookingPolicy < ApplicationPolicy
       scope.record
     end
   end
+
+  
   def show?
     true
   end

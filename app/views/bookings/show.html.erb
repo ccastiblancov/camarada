@@ -1,1 +1,12 @@
-<h1>Thank you for you Booking</h1>
+<div class="container">
+   <div class="row justify-content-center">
+    <div class="col-md-6 mt-5">
+    <h1>Thank you for you Booking</h1>
+    <p>Here are the details of your reservation <br>
+    Starting date : <strong><%= @booking.date %></strong> <br>
+    Ending date : <strong><%= @booking.ending_date %></strong><br>
+    Camera: <strong><%= @booking.camera.brand%>, <%= @booking.camera.model%></strong>
+    </p>
+  </div>
+ </div>
+</div>

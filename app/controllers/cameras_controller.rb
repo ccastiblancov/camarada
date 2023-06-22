@@ -1,6 +1,14 @@
 class CamerasController < ApplicationController
   before_action :set_camera, only: %i[show edit update destroy]
 
+
+  def my_cameras
+    # authorize :camera, :my_cameras?
+    # Fetch cameras for the current user
+    @cameras = Camera.where(user_id: current_user.id)
+    authorize @cameras
+  end
+
   def index
     @cameras = policy_scope(Camera).all
   end
