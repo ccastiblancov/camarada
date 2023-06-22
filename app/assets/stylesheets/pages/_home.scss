@@ -4,10 +4,21 @@ $defaultPadding: 25px;
 $pinkGradient: linear-gradient(to right, $pink, $green);
 
 
+@media(max-width: 992px) {
+  .card-product {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 368px) {
+  .cards-product {
+    grid-template-columns: 1fr;
+  }
+}
+
 .container-cam {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-gap: 16+4px;
+  grid-gap: 4px;
 }
 
 

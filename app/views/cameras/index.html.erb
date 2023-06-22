@@ -1,7 +1,7 @@
 <div class="container-cam">
   <% @cameras.each do |camera| %>
-    <div class="card-product mb-3 mt-3">
-      <%= cl_image_tag camera.photo.key, class: "image-fill" %>
+    <div class="card-product mb-3 mt-2 ">
+      <%= cl_image_tag camera.photo.key%>
       <div class="card-product-infos">
         <h2><%= camera.brand %></h2>
         <p>My model is <strong><%= camera.model %></strong></p>
