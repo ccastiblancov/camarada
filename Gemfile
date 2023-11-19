@@ -54,6 +54,7 @@ gem 'pundit', '~> 2.3'
 gem 'devise', '~> 4.9', '>= 4.9.2'
 gem 'faker', '~> 3.2'
 gem 'cloudinary', '~> 1.26'
+gem "bootstrap", "~> 5.3.1"
 
 
 
