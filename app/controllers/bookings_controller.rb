@@ -18,7 +18,7 @@ class BookingsController < ApplicationController
   end
 
   def create
-    # @user = current_user
+    @user = current_user
     @booking = current_user.bookings.create(booking_params)
     authorize @booking
     if @booking.save
