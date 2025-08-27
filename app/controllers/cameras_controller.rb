@@ -9,9 +9,6 @@ class CamerasController < ApplicationController
     authorize @cameras
   end
 
-  def article_params
-    params.require(:article).permit(:title, :body, :photo)
-  end
 
   def index
     @cameras = policy_scope(Camera).all
@@ -29,8 +26,6 @@ class CamerasController < ApplicationController
   end
 
   def create
-    # @camera = Camera.new(camera_params)
-    # @camera.user = current_user
     @camera = current_user.cameras.create(camera_params)
     authorize @camera
 
@@ -59,15 +54,21 @@ class CamerasController < ApplicationController
 
   def destroy
     @camera = Camera.find(params[:id])
-
     authorize @camera
-
     @camera.destroy
-
     redirect_to cameras_path, status: :see_other
   end
 
- 
+  private
+
+   def camera_params
+    params.require(:camera).permit(:brand, :model, :photo)
+  end
+
+
+  def set_camera
+    @camera = Camera.find(params[:id])
+  end
 
 
 
