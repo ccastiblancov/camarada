@@ -10,7 +10,7 @@ gem "rails", "~> 7.0.5"
 gem "sprockets-rails"
 
 # Use postgresql as the database for Active Record
-##gem "pg", "~> 1.1"
+gem "pg", "~> 1.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", "~> 5.0"
@@ -46,14 +46,14 @@ gem "bootsnap", require: false
 gem "sassc-rails"
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.2"
 
 
 #GEMS I INSTALLED
 gem 'pundit', '~> 2.3'
 gem 'devise', '~> 4.9', '>= 4.9.2'
 gem 'faker', '~> 3.2'
-gem 'cloudinary', '~> 1.26'
+gem 'cloudinary'
 gem "bootstrap", "~> 5.3.1"
 
 
@@ -85,8 +85,4 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "webdrivers"
-end
-
-group :production do
-  gem 'pg', '~> 1.1' # Or another version you want to use
 end

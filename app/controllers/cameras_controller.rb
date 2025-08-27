@@ -9,6 +9,10 @@ class CamerasController < ApplicationController
     authorize @cameras
   end
 
+  def article_params
+    params.require(:article).permit(:title, :body, :photo)
+  end
+
   def index
     @cameras = policy_scope(Camera).all
   end
@@ -63,17 +67,7 @@ class CamerasController < ApplicationController
     redirect_to cameras_path, status: :see_other
   end
 
-  private
-
-  def camera_params
-    params.require(:camera).permit(:brand, :model, :photo)
-  end
-
-
-  def set_camera
-    @camera = Camera.find(params[:id])
-  end
-
+ 
 
 
 
